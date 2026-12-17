@@ -109,6 +109,14 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0}
 .card.sel{border-color:var(--acc)}
 .thumb,.pv{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background-color:#20232a;background-image:conic-gradient(#2b2f38 25%,transparent 0 50%,#2b2f38 0 75%,transparent 0);background-size:16px 16px}
 .thumb{position:relative}
+.abadge{display:inline-flex;align-items:center;gap:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.abadge i{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.abadge.onthumb{position:absolute;left:5px;bottom:5px;background:rgba(20,22,28,.82);color:#fff;border-radius:10px;padding:1px 8px 1px 6px;font-size:11px;font-weight:600;pointer-events:none;max-width:calc(100% - 10px)}
+.sidebtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:6px 0 2px;padding:6px 8px;background:transparent;border:1px dashed var(--line);border-radius:7px;color:var(--acc);font-size:12.5px;cursor:pointer}
+.sidebtn:hover{background:var(--panel2);border-style:solid}
+.sidetools{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:3px}
+.sidebtn.flat{justify-content:flex-start;margin:0;border:0;border-radius:6px;color:var(--fg,inherit);padding:6px 8px}.sidebtn.flat .ic{width:18px;text-align:center}.sidebtn.flat .tx{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sidebtn.flat .ct{color:var(--mut)}
+.swpick{display:flex;flex-wrap:wrap;gap:6px}.swpick button{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid transparent}.swpick button.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
+.cat .aname{min-width:0;overflow:hidden}.ulist{display:flex;flex-direction:column;gap:4px;max-height:44vh;overflow:auto}.urow{display:flex;justify-content:space-between;align-items:center;text-align:left}.urow.on{outline:2px solid var(--acc)}
 .qwrap{position:relative;flex:1;min-width:160px}.qwrap input{width:100%}
 .qsug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;z-index:40;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .qsug div{padding:6px 10px;cursor:pointer;display:flex;gap:8px;align-items:center}.qsug div:hover,.qsug div.on{background:var(--accb)}.qsug .k{opacity:.6;font-size:11px;margin-left:auto}.qsug .hd{cursor:default;opacity:.6;font-size:11px;text-transform:uppercase;background:none!important}
@@ -317,6 +325,12 @@ const L = {
     fxT: 'Bật / tắt hiệu ứng đại dương (sóng, bong bóng)',
     lang: 'Ngôn ngữ', clear: 'Bỏ chọn', less: 'Thu gọn', moreTags: n => `Xem thêm ${n} tag`,
     noStore: 'Không vào được kho chung. Thường là do phiên đăng nhập công ty đã hết hạn hoặc máy chủ đang khởi động lại. Bấm “Tải lại”; nếu vẫn vậy, đăng nhập lại rồi mở link lần nữa.',
+    artEditT: 'Sửa họa sĩ này (tên, màu, gộp, xóa)', artEdit: n => `Sửa họa sĩ: ${n}`, artCount: n => `${n} ảnh đang ghi tên họa sĩ này`, artName: 'Tên họa sĩ', artColor: 'Màu nhận diện',
+    artMergeL: 'Không còn là họa sĩ này? Gộp ảnh sang người khác rồi xóa:', artDelL: 'Họa sĩ này chưa có ảnh nào, có thể xóa:', artMerge: 'Gộp & xóa', artDel: 'Xóa họa sĩ',
+    artSaved: n => `Đã lưu họa sĩ "${n}"`, artMergeC: (n, a, b) => `Chuyển ${n} ảnh của "${a}" sang "${b}" và xóa "${a}"?`, artGone: n => `Đã xóa họa sĩ "${n}"`, uArtRen: (a, b) => `Đổi họa sĩ "${a}" → "${b}"`,
+    artH: 'Họa sĩ', artNone: 'Chưa rõ', artAdd: 'Thêm họa sĩ', artAdded: n => `Đã thêm họa sĩ "${n}"`, artField: 'Họa sĩ vẽ', artSet: 'Đặt họa sĩ cho các ảnh này', artOk: 'OK',
+    artNew: 'Thêm họa sĩ mới', artNewP: 'Tên họa sĩ (ai cũng thêm được)', artNewOpt: '＋ Họa sĩ mới…', uArt: (n, a) => `Đặt họa sĩ "${a}" cho ${n} asset`,
+    whoAmI: 'Bạn là ai?', whoAmIH: 'Chọn tên của bạn trong danh sách, hoặc gõ tên mới nếu chưa có. Ảnh bạn thêm vào sẽ ghi tên này.', artRetry: 'Đã chọn tên. Bấm lại thao tác vừa rồi nhé.',
     whoT: 'Lọc theo người thêm / thời gian', whoAny: 'Mọi lúc · mọi người', whoMine: 'Do tôi thêm', whoD7: 'Mới trong 7 ngày',
     sugTag: 'Tag', sugWord: 'Từ khóa', sugGrp: 'Nhóm', sugRecent: 'Tìm gần đây', sugClear: 'Xóa lịch sử',
     cmpBtn: n => `🔍 So sánh ${n} ảnh`, cmpT: 'So sánh cạnh nhau', cmpHint: 'Bấm vào ảnh để xem 100% · đổi nền ở góc trên', cmpMax: 'So sánh được 2–4 ảnh: hãy chọn ít hơn hoặc bằng 4 ảnh.',
@@ -386,6 +400,12 @@ const L = {
     fxT: 'Toggle ocean effects (waves, bubbles)',
     lang: 'Language', clear: 'Clear', less: 'Show less', moreTags: n => `Show ${n} more`,
     noStore: 'Cannot reach the shared library. Usually your company sign-in has expired or the server is restarting. Press “Reload”; if it persists, sign in again and reopen the link.',
+    artEditT: 'Edit this artist (name, colour, merge, delete)', artEdit: n => `Edit artist: ${n}`, artCount: n => `${n} image(s) carry this artist`, artName: 'Artist name', artColor: 'Colour',
+    artMergeL: 'No longer this artist? Move their images to someone else and delete:', artDelL: 'This artist has no images yet; you can delete:', artMerge: 'Merge & delete', artDel: 'Delete artist',
+    artSaved: n => `Saved artist "${n}"`, artMergeC: (n, a, b) => `Move ${n} image(s) from "${a}" to "${b}" and delete "${a}"?`, artGone: n => `Deleted artist "${n}"`, uArtRen: (a, b) => `Artist "${a}" → "${b}"`,
+    artH: 'Artists', artNone: 'Unknown', artAdd: 'Add artist', artAdded: n => `Added artist "${n}"`, artField: 'Drawn by', artSet: 'Set artist for these images', artOk: 'OK',
+    artNew: 'Add new artist', artNewP: 'Artist name (anyone can add)', artNewOpt: '＋ New artist…', uArt: (n, a) => `Set artist "${a}" on ${n} asset(s)`,
+    whoAmI: 'Who are you?', whoAmIH: 'Pick your name from the list, or type a new one. Images you add will carry this name.', artRetry: 'Name set. Please repeat your last action.',
     whoT: 'Filter by who added / when', whoAny: 'Any time · anyone', whoMine: 'Added by me', whoD7: 'New in 7 days',
     sugTag: 'Tag', sugWord: 'Keyword', sugGrp: 'Group', sugRecent: 'Recent searches', sugClear: 'Clear history',
     cmpBtn: n => `🔍 Compare ${n}`, cmpT: 'Compare side by side', cmpHint: 'Click an image for 100% · change background at top', cmpMax: 'You can compare 2–4 images: select 4 or fewer.',
@@ -706,7 +726,7 @@ const assetsDir = () => libRoot.getDirectoryHandle('assets', { create: true });
 async function openLibrary(handle) {
   libRoot = handle; $('#welcome').style.display = 'none'; $('#libName').textContent = '· ' + handle.name;
   thumbDir = await libRoot.getDirectoryHandle('_thumbs', { create: true });
-  await loadGroups();
+  await loadGroups(); await loadMembers();
   await reload();
   await initNotify().catch(() => {}); renderSide(); checkPsdInbox().catch(() => {});
   undoStack = []; paintUndo(); purgeOldTrash().then(n => { renderSide(); if (n) toast(t('trPurged', n), 4000); }).catch(() => {});   // dọn thùng rác quá 30 ngày
@@ -786,7 +806,7 @@ async function addAsset(blob, meta) {
   await writeFile(dir, fname, blob);
   let th = null; try { th = await makeThumb(blob); } catch {}
   const colors = th && th.type === 'image/png' ? await colorsOf(th) : [];
-  const m = { id: meta.id, name: fname.replace(/\.[^.]+$/, ''), ext: meta.ext, category: meta.category, tags: meta.tags, colors, w: meta.w, h: meta.h, bytes: blob.size, source: meta.source, by: user, added: new Date().toISOString() };
+  const m = { id: meta.id, name: fname.replace(/\.[^.]+$/, ''), ext: meta.ext, category: meta.category, tags: meta.tags, colors, w: meta.w, h: meta.h, bytes: blob.size, source: meta.source, by: user, artist: meta.artist || (stage && stage.artist) || user, added: new Date().toISOString() };
   await writeFile(dir, fname + '.json', JSON.stringify(m, null, 1));
   try { if (th && th.type === 'image/png') await writeFile(thumbDir, m.id + '.png', th); } catch {}   // người thêm asset tạo thumbnail luôn
   const a = { ...m, file: fname, dir, folder: meta.category }; a.key = keyOf(a); assets.push(a); libIds.add(a.id); clDone = false; saveCacheSoon(); touchActivity(1); return a;
@@ -936,11 +956,91 @@ function renderHistory(a) {
     row(`v${v.ver} · ${(v.at || '').slice(0, 10)} · ${v.by} · ${v.w}×${v.h}`, '', [dl, rs]);
   }
 }
+/* =====================  họa sĩ: ai vẽ asset nào  =====================
+   Không chia thư mục thật: mỗi asset có trường "artist" (họa sĩ vẽ). Ai vào cũng tự tạo thêm họa sĩ được (members.json trên kho chung).
+   Asset cũ chưa có "artist" thì lấy tên người thêm ("by"). Tên không phân biệt hoa/thường/dấu: "Cuong" = "cường". */
+let membersCfg = { list: [] }, artistF = '';
+const akey = s => fold(String(s || '').trim()).replace(/\s+/g, ' ');
+const artistOf = a => String(a.artist || a.by || '').trim();
+const ART_PAL = ['#e5484d', '#f76b15', '#d9a400', '#46a758', '#12a594', '#3e63dd', '#8e4ec6', '#d6409f', '#978365', '#2f9bd0'];
+async function loadMembers() { try { const f = await (await libRoot.getFileHandle('members.json')).getFile(); const j = JSON.parse(await f.text()); membersCfg = { list: Array.isArray(j.list) ? j.list.filter(m => m && m.name) : [] }; } catch { membersCfg = { list: [] }; } }
+async function saveMembers() { await writeFile(libRoot, 'members.json', JSON.stringify(membersCfg, null, 1)); }
+function artistColor(name) {
+  const k = akey(name), m = membersCfg.list.find(x => akey(x.name) === k); if (m && m.color) return m.color;
+  let s = 0; for (const c of k) s = (s * 31 + c.charCodeAt(0)) >>> 0; return ART_PAL[s % ART_PAL.length];
+}
+function artistList() {   // [{key,name,color,n}] — gồm họa sĩ đã tạo + tên có trên asset, gộp trùng, đông ảnh trước
+  const map = new Map();
+  for (const m of membersCfg.list) map.set(akey(m.name), { key: akey(m.name), name: m.name.trim(), n: 0 });
+  for (const a of assets) { const nm = artistOf(a); if (!nm) continue; const k = akey(nm); let e = map.get(k); if (!e) map.set(k, e = { key: k, name: nm, n: 0 }); e.n++; }
+  const r = [...map.values()]; r.forEach(e => e.color = artistColor(e.name)); r.sort((p, q) => q.n - p.n || p.name.localeCompare(q.name)); return r;
+}
+const canonArtist = n => { const k = akey(n); const e = artistList().find(x => x.key === k); return e ? e.name : String(n || '').trim(); };
+async function addMember(name) {   // trả về tên chuẩn; tạo mới nếu chưa có
+  name = String(name || '').trim().replace(/\s+/g, ' '); if (!name) return '';
+  const k = akey(name), ex = artistList().find(x => x.key === k); if (ex) { if (!membersCfg.list.some(m => akey(m.name) === k)) { membersCfg.list.push({ name: ex.name, color: ex.color }); try { await saveMembers(); } catch {} } return ex.name; }
+  membersCfg.list.push({ name, color: ART_PAL[membersCfg.list.length % ART_PAL.length] }); try { await saveMembers(); } catch {} return name;
+}
+const artistBadge = nm => { const s = h('span', 'abadge', h('i'), nm); s.firstChild.style.background = artistColor(nm); return s; };
+function askText(title, label, val) {   // hộp nhập chữ trong tool (thay cho prompt() của trình duyệt)
+  return new Promise(res => {
+    let done = false; const fin = v => { if (!done) { done = true; res(v); } };
+    const ui = overlay(`<div class="boxhead"><b>${esc(title)}</b><span class="sp"></span><button id="aX" aria-label="close">✕</button></div><div class="field"><label>${esc(label)}</label><input id="aV" value="${esc(val || '')}"></div><div class="row"><button id="aOk" class="primary">${t('artOk')}</button><button id="aNo">${t('cancel')}</button></div>`);
+    const q = s => ui.box.querySelector(s), inp = q('#aV'); inp.focus(); inp.select();
+    ui.onclose = () => fin(null); q('#aX').onclick = q('#aNo').onclick = () => ui.close();
+    const go = () => { const v = inp.value.trim(); if (!v) return; fin(v); ui.close(); }; q('#aOk').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  });
+}
+async function newArtistPrompt() { const n = await askText(t('artNew'), t('artNewP'), ''); return n ? addMember(n) : ''; }
+function setUser(n) { user = canonArtist(n) || String(n || '').trim(); localStorage.setItem('al_user', user); $('#btnUser').textContent = '👤 ' + user; }
+function userDialog() {   // "Tôi là ai": chọn từ danh sách họa sĩ hoặc tạo tên mới
+  return new Promise(res => {
+    let done = false; const fin = v => { if (!done) { done = true; res(v); } };
+    const ui = overlay(`<div class="boxhead"><b>${esc(t('whoAmI'))}</b><span class="sp"></span><button id="uX" aria-label="close">✕</button></div><div class="muted">${esc(t('whoAmIH'))}</div><div id="uList" class="ulist"></div>
+      <div class="field"><label>${esc(t('artNewP'))}</label><div style="display:flex;gap:6px"><input id="uNew"><button id="uAdd" class="primary">${t('artOk')}</button></div></div>`);
+    const q = s => ui.box.querySelector(s); ui.onclose = () => fin(false); q('#uX').onclick = () => ui.close();
+    const pick = async n => { const c = await addMember(n); if (!c) return; setUser(c); fin(true); ui.close(); renderAll(); };
+    for (const e of artistList()) { const b = h('button', 'urow' + (akey(e.name) === akey(user) ? ' on' : ''), artistBadge(e.name), h('span', 'muted', String(e.n))); b.onclick = () => guard(() => pick(e.name)); q('#uList').append(b); }
+    q('#uAdd').onclick = () => guard(() => pick(q('#uNew').value)); q('#uNew').onkeydown = e => { if (e.key === 'Enter') guard(() => pick(q('#uNew').value)); };
+  });
+}
+function artistDialog(key) {   // sửa họa sĩ: đổi tên (áp lên mọi ảnh của người đó), đổi màu, hoặc gộp/xóa
+  const e = artistList().find(x => x.key === key); if (!e) return; let color = e.color;
+  const others = artistList().filter(x => x.key !== key);
+  const ui = overlay(`<div class="boxhead"><b>${esc(t('artEdit', e.name))}</b><span class="sp"></span><button id="eX" aria-label="close">✕</button></div>
+    <div class="muted">${esc(t('artCount', e.n))}</div>
+    <div class="field"><label>${esc(t('artName'))}</label><input id="eName" value="${esc(e.name)}"></div>
+    <div class="field"><label>${esc(t('artColor'))}</label><div id="eCol" class="swpick"></div></div>
+    <div class="row"><button id="eOk" class="primary">${t('grpSave')}</button><button id="eNo">${t('cancel')}</button></div>
+    <div class="field" style="border-top:1px solid var(--line);padding-top:10px"><label>${esc(e.n ? t('artMergeL') : t('artDelL'))}</label>
+      <div style="display:flex;gap:6px">${e.n ? `<select id="eTo">${others.map(o => `<option value="${esc(o.name)}">${esc(o.name)}</option>`).join('')}</select>` : ''}<button id="eDel" class="danger" ${e.n && !others.length ? 'disabled' : ''}>${e.n ? t('artMerge') : t('artDel')}</button></div></div>`);
+  const q = s => ui.box.querySelector(s); q('#eX').onclick = q('#eNo').onclick = () => ui.close();
+  const paint = () => { q('#eCol').innerHTML = ''; for (const c of ART_PAL) { const b = h('button', c === color ? 'on' : ''); b.style.background = c; b.onclick = () => { color = c; paint(); }; q('#eCol').append(b); } }; paint();
+  const mine = () => assets.filter(a => akey(artistOf(a)) === key);
+  const setList = (nm, col) => { membersCfg.list = membersCfg.list.filter(m => akey(m.name) !== key && akey(m.name) !== akey(nm)); if (nm) membersCfg.list.push({ name: nm, color: col }); return saveMembers(); };
+  q('#eOk').onclick = () => guard(async () => {
+    const nm = q('#eName').value.trim().replace(/\s+/g, ' '); if (!nm) return;
+    const same = akey(nm) === key, dest = same ? nm : canonArtist(nm), list = same && nm === e.name ? [] : mine();   // đổi tên/viết hoa: ghi lại tên mới cho mọi ảnh của họa sĩ này
+    if (list.length) await withUndo(t('uArtRen', e.name, dest), async () => { for (const a of list) await updateAsset(a, { artist: dest }); });
+    await setList(dest, same || !artistList().some(x => x.key === akey(nm) && x.key !== key) ? color : artistColor(dest));
+    if (artistF === key) artistF = akey(dest); if (akey(user) === key || akey(user) === akey(e.name)) setUser(dest);
+    ui.close(); renderAll(); toast(t('artSaved', dest));
+  });
+  q('#eDel').onclick = () => guard(async () => {
+    const to = e.n ? q('#eTo').value : '', list = mine();
+    if (list.length) await withUndo(t('uArtRen', e.name, to), async () => { for (const a of list) await updateAsset(a, { artist: to }); });
+    await setList('', ''); if (artistF === key) artistF = ''; if (to && akey(user) === key) setUser(to); ui.close(); renderAll(); toast(t('artGone', e.name));
+  });
+}
 function ensureUser() {
   if (user) return true;
-  const n = prompt(t('askName')); if (!n) return false;
-  user = n.trim(); localStorage.setItem('al_user', user); $('#btnUser').textContent = '👤 ' + user; return true;
+  userDialog().then(ok => { if (ok) toast(t('artRetry')); }); return false;   // hỏi "bạn là ai" bằng hộp trong tool; chọn xong người dùng bấm lại thao tác vừa rồi
 }
+function artistOptions(cur) {   // <option> cho ô chọn họa sĩ (kèm "+ tạo mới")
+  const k = akey(cur), list = artistList(); if (cur && !list.some(e => e.key === k)) list.unshift({ name: cur, key: k });
+  return (cur ? '' : `<option value="">${t('pickOne')}</option>`) + list.map(e => `<option value="${esc(e.name)}" ${e.key === k ? 'selected' : ''}>${esc(e.name)}</option>`).join('') + `<option value="__new">${t('artNewOpt')}</option>`;
+}
+async function pickArtist(selEl) { if (selEl.value !== '__new') return selEl.value; return newArtistPrompt(); }
 
 /* =====================  hiển thị thư viện  ===================== */
 function allCats() {
@@ -986,8 +1086,8 @@ const SYN = {   // từ tiếng Việt (đã bỏ dấu) -> các từ có thể 
 };
 const _hayCache = new WeakMap();
 function hayOf(a) {
-  const sig = a.name + '|' + (a.tags || []).join(',') + '|' + a.folder + '|' + (a.colors || []).join(','); let c = _hayCache.get(a);
-  if (!c || c.sig !== sig) { c = { sig, hay: fold(a.name + ' ' + (a.tags || []).join(' ') + ' ' + (a.colors || []).join(' ') + ' ' + (a.colors || []).map(c => COLOR_VI[c] || '').join(' ') + ' ' + catLabels(a.folder) + ' ' + a.folder + ' ' + (a.source || '')) }; _hayCache.set(a, c); }
+  const sig = a.name + '|' + (a.tags || []).join(',') + '|' + a.folder + '|' + (a.colors || []).join(',') + '|' + artistOf(a); let c = _hayCache.get(a);
+  if (!c || c.sig !== sig) { c = { sig, hay: fold(artistOf(a) + ' ' + a.name + ' ' + (a.tags || []).join(' ') + ' ' + (a.colors || []).join(' ') + ' ' + (a.colors || []).map(c => COLOR_VI[c] || '').join(' ') + ' ' + catLabels(a.folder) + ' ' + a.folder + ' ' + (a.source || '')) }; _hayCache.set(a, c); }
   return c.hay;
 }
 function queryGroups(q) {   // mỗi từ gõ vào -> danh sách các cách viết chấp nhận được (cần khớp ít nhất 1 trong số đó)
@@ -1001,7 +1101,8 @@ function filtered() {
     if (catF && a.folder !== catF) return false;
     if (newF && !isNewForMe(a)) return false;
     if (srcF && ((a.sources || []).length > 0) !== (srcF === 'has')) return false;
-    if (whoF === 'mine' && (!user || a.by !== user)) return false; if (whoF === 'd7' && !((a.added || '') >= d7)) return false;
+    if (artistF && (artistF === '__none' ? artistOf(a) : akey(artistOf(a)) !== artistF)) return false;
+    if (whoF === 'mine' && (!user || (a.by !== user && akey(artistOf(a)) !== akey(user)))) return false; if (whoF === 'd7' && !((a.added || '') >= d7)) return false;
     for (const c of colorF) if (!(a.colors || []).includes(c)) return false;
     for (const t of tagF) if (!(a.tags || []).includes(t)) return false;
     const mx = Math.max(a.w, a.h);
@@ -1031,9 +1132,25 @@ function renderSide() {
   if (nn || newF) { const r = h('div', 'cat' + (newF ? ' on' : ''), h('span', 0, '🔔 ' + t('newRow')), h('span', 0, String(nn))); r.onclick = () => { newF = !newF; renderSide(); renderGrid(); }; side.append(r); }
   updateBadge();
   for (const c of allCats()) side.append(mk(c, catLabel(c), cnt[c] || 0));
-  const add = h('button', 'linkbtn', '＋ ' + t('grpAddBtn')); add.onclick = () => groupDialog(null); side.append(add);
-  const tb = h('button', 'linkbtn', '🗑 ' + t('trashRow') + (trashN == null ? '' : ` (${trashN})`)); tb.onclick = () => guard(trashDialog); tb.style.display = 'block'; side.append(tb);
-  if (REMOTE) { const pb = h('button', 'linkbtn', '⬆ ' + t('pushRow')); pb.title = t('pushHint'); pb.onclick = () => guard(pushLibrary); pb.style.display = 'block'; side.append(pb); }
+  const add = h('button', 'sidebtn', '＋ ' + t('grpAddBtn')); add.onclick = () => groupDialog(null); side.append(add);
+  { // họa sĩ: bấm tên để chỉ xem ảnh của người đó
+    const al = artistList(), none = assets.filter(a => !artistOf(a)).length;
+    const hd = h('h3', 'tagh', h('span', 0, '🎨 ' + t('artH')));
+    if (artistF) { const clr = h('button', 'linkbtn', '✕ ' + t('clear')); clr.onclick = () => { artistF = ''; renderSide(); renderGrid(); }; hd.append(clr); }
+    side.append(hd);
+    const row = (key, nm, n, color) => {
+      const d = h('div', 'cat' + (artistF === key ? ' on' : ''), h('span', 'aname', ...(color ? [artistBadge(nm)] : [nm])), h('span', 0, String(n)));
+      if (color) { const e = h('button', 'gedit', '✎'); e.title = t('artEditT'); e.setAttribute('aria-label', t('artEditT')); e.onclick = ev => { ev.stopPropagation(); artistDialog(key); }; d.append(e); }
+      d.onclick = () => { artistF = artistF === key ? '' : key; renderLimit = 600; renderSide(); renderGrid(); }; return d;
+    };
+    for (const e of al) side.append(row(e.key, e.name, e.n, true));
+    if (none) side.append(row('__none', t('artNone'), none, false));
+    const ab = h('button', 'sidebtn', '＋ ' + t('artAdd')); ab.onclick = () => guard(async () => { const n = await newArtistPrompt(); if (n) { toast(t('artAdded', n)); renderSide(); } }); side.append(ab);
+  }
+  const tools = h('div', 'sidetools');
+  const tb = h('button', 'sidebtn flat', h('span', 'ic', '🗑'), h('span', 'tx', t('trashRow')), h('span', 'ct', trashN == null ? '' : String(trashN))); tb.onclick = () => guard(trashDialog); tools.append(tb);
+  if (REMOTE) { const pb = h('button', 'sidebtn flat', h('span', 'ic', '⬆'), h('span', 'tx', t('pushRow'))); pb.title = t('pushHint'); pb.onclick = () => guard(pushLibrary); tools.append(pb); }
+  side.append(tools);
   const cc = {}; assets.forEach(a => (a.colors || []).forEach(c => cc[c] = (cc[c] || 0) + 1));
   if (Object.keys(cc).length) {
     side.append(h('h3', 0, t('colors'))); const w = h('div', 'swrow');
@@ -1068,7 +1185,8 @@ function renderGrid() {
     const img = h('img'); img.alt = a.name; img._load = async i => { try { i.src = await thumbUrl(a); } catch {} }; io.observe(img);
     const cl = groupOn && clDone && !simRef ? clMap.get(a.id) : null, th = h('div', 'thumb', img); if (cl) { const b = h('span', 'dup', '×' + cl.members.length); th.append(b); }
     const d = h('div', 'card' + (sel.has(a.key) ? ' sel' : ''), th, h('div', 'cap', a.name), h('div', 'sub', `${simRef ? Math.max(0, Math.round(100 - a._sim * 160)) + '% · ' : ''}${a.w}×${a.h} · ${catLabel(a.folder)}${(a.sources || []).length ? ' · 📎' : ''}`));
-    d.dataset.key = a.key; d.title = a.name + '\n' + (a.tags || []).join(', '); frag.append(d);
+    const an = artistOf(a); if (an) { const b = artistBadge(an); b.classList.add('onthumb'); th.append(b); }
+    d.dataset.key = a.key; d.title = a.name + '\n' + (a.tags || []).join(', ') + (an ? '\n🎨 ' + an : ''); frag.append(d);
   }
   if (shown.length > renderLimit) { const m = h('button', 0, t('more', shown.length - renderLimit)); m.style.gridColumn = '1/-1'; m.onclick = () => { renderLimit += 600; renderGrid(); }; frag.append(m); }
   g.append(frag); setStatus(t('cnt', shown.length, assets.length) + (groupHidden ? t('simHid', groupHidden) : '') + (sel.size ? t('selN', sel.size) : ''));
@@ -1140,6 +1258,7 @@ function renderDetail() {
       <details id="dSimWrap" open style="display:none"><summary id="dSimSum"></summary><div id="dSimList" class="simlist"></div><div class="row"><button id="dSimAll"></button></div></details>
       <div class="field"><label>${t('fName')}</label><input id="dName" value="${esc(a.name)}"></div>
       <div class="field"><label>${t('fCat')}</label><select id="dCat">${catOptions(a.folder)}</select></div>
+      <div class="field"><label>🎨 ${t('artField')}</label><select id="dArt">${artistOptions(artistOf(a))}</select></div>
       <div class="field"><label>${t('fTags')}</label><input id="dTags" value="${esc((a.tags || []).join(', '))}"></div>
       ${(a.colors || []).length ? `<div class="field"><label>${t('colors')}</label><div class="swrow">${a.colors.map(c => `<span class="sw" title="${colorLabel(c)}" style="background:${COLOR_HEX[c] || '#888'}"></span>`).join('')}</div></div>` : ''}
       <div class="kv"><span>${t('kSize')}</span><b>${a.w}×${a.h} px · ${fmtBytes(a.bytes || 0)}</b><span>${t('kBy')}</span><b>${esc(a.by || '?')}</b><span>${t('kDate')}</span><b>${esc((a.added || '').slice(0, 10))}</b>${a.updated ? `<span>${t('kUpd')}</span><b>${esc(a.updated.slice(0, 10))} · ${esc(a.updatedBy || '?')}</b>` : ''}<span>${t('kSrc')}</span><b>${esc(a.source || '')}</b></div>
@@ -1148,6 +1267,7 @@ function renderDetail() {
     getFile(a).then(f => { const u = URL.createObjectURL(f); const i = $('#dImg'); if (i) { i.src = u; i.onload = () => URL.revokeObjectURL(u); } });
     $('#dName').onchange = async e => { await guard(() => withUndo(t('uName', a.name), () => updateAsset(a, { name: e.target.value }))); sel = new Set([a.key]); renderAll(); };
     $('#dCat').onchange = async e => { const c = await pickCat(e.target); if (!c) return renderDetail(); await guard(() => withUndo(t('uMove', 1, catLabel(c)), () => updateAsset(a, { category: c }))); sel = new Set([a.key]); renderAll(); guard(() => offerGroupMore([a], c)); };
+    $('#dArt').onchange = async e => { const n = await pickArtist(e.target); if (!n) return renderDetail(); await guard(() => withUndo(t('uArt', 1, n), () => updateAsset(a, { artist: n }))); sel = new Set([a.key]); renderAll(); };
     $('#dTags').onchange = async e => { await guard(() => withUndo(t('uTag', 1), () => updateAsset(a, { tags: e.target.value.split(',').map(t => safeName(t.trim())).filter(Boolean) }))); renderSide(); };
     $('#dCopy').onclick = () => copyAsset(a); $('#dDown').onclick = () => downloadAsset(a);
     $('#dSim').onclick = () => guard(() => similarToAsset(a));
@@ -1161,8 +1281,10 @@ function renderDetail() {
     d.innerHTML = `<h3>${t('multiH', list.length)}</h3>
       <div class="acts"><button id="bExp" class="primary">➡ ${t('toGodot')}</button><button id="bZip">⬇ ${t('zip')}</button><button id="bAttach">📎 ${t('attachN', list.length)}</button><button id="bDel" class="danger">🗑 ${t('del')}</button>${list.length <= 4 ? `<button id="bCmp">${t('cmpBtn', list.length)}</button>` : ''}</div>
       <div class="field"><label>${t('moveTo')}</label><select id="bCat"><option value="">${t('pickOne')}</option>${catOptions('')}</select></div>
+      <div class="field"><label>🎨 ${t('artSet')}</label><select id="bArt">${artistOptions('')}</select></div>
       <div class="field"><label>${t('addTag')}</label><div class="ln" style="display:flex;gap:6px"><input id="bTag" placeholder="${t('addTagP')}"><button id="bTagGo">${t('addBtn')}</button></div></div>`;
     $('#bCat').onchange = async e => { if (!e.target.value) return; const c = await pickCat(e.target); if (!c) return renderDetail(); await guard(() => withUndo(t('uMove', list.length, catLabel(c)), async () => { for (const a of list) await updateAsset(a, { category: c }); })); sel = new Set(list.map(a => a.key)); renderAll(); guard(() => offerGroupMore(list, c)); };
+    $('#bArt').onchange = async e => { if (!e.target.value) return; const n = await pickArtist(e.target); if (!n) return renderDetail(); await guard(() => withUndo(t('uArt', list.length, n), async () => { for (const a of list) await updateAsset(a, { artist: n }); })); sel = new Set(list.map(a => a.key)); renderAll(); };
     $('#bTagGo').onclick = async () => { const tg = $('#bTag').value.split(',').map(x => safeName(x.trim())).filter(Boolean); if (!tg.length) return; await guard(() => withUndo(t('uTag', list.length), async () => { for (const a of list) await updateAsset(a, { tags: [...new Set([...(a.tags || []), ...tg])] }); })); renderSide(); };
     if ($('#bCmp')) $('#bCmp').onclick = () => compareDialog(list);
     $('#bExp').onclick = () => exportDialog(list); $('#bDel').onclick = () => deleteAssets(list);
@@ -1301,6 +1423,7 @@ async function openStage(title, gen) {
       <div class="grp"><input id="stQ" type="search" placeholder="${t('stQ')}" style="width:170px"><select id="stCat"></select><label><input type="checkbox" id="stDup" checked> ${t('stDup')}</label></div>
       <div class="grp">${t('stBulk')} <select id="stBulk"></select><button id="stBulkGo">${t('apply')}</button></div>
       <div class="grp" style="border:0"><button id="stRepAll" style="display:none" title="${esc(t('stRepT'))}"></button></div>
+      <div class="grp">🎨 ${t('artField')} <select id="stArt"></select></div>
       <div class="grp">${t('stTag')} <input id="stTag" placeholder="${t('stTagP')}" style="width:110px"></div>
       <div class="grp" style="border:0">${t('stCut')} <input id="stMin" type="number" value="512" style="width:64px"> px, gap <input id="stGap" type="number" value="6" style="width:50px"><button id="stAuto">${t('run')}</button><button id="stNoCut">${t('noCut')}</button></div>
     </div>
@@ -1337,6 +1460,8 @@ async function openStage(title, gen) {
   q('#stCat').onchange = e => { stage.cat = e.target.value; stage.limit = 400; renderStage(); };
   q('#stDup').onchange = e => { stage.hideDup = e.target.checked; renderStage(); };
   q('#stTag').oninput = e => stage.tag = e.target.value;
+  stage.artist = user; q('#stArt').innerHTML = artistOptions(user);
+  q('#stArt').onchange = async e => { const n = await pickArtist(e.target); if (n) stage.artist = n; q('#stArt').innerHTML = artistOptions(stage.artist); };
   q('#stRepAll').onclick = () => { stage.items.forEach(i => { if (i.same && i.include) { i.rep = true; i.slices = null; } }); renderStage(); };
   q('#stBulkGo').onclick =() => { const v = q('#stBulk').value; stageVisible().forEach(i => i.cat = v); renderStage(); };
   q('#stNoCut').onclick = () => { stage.items.forEach(i => i.slices = null); renderStage(); };
@@ -1574,7 +1699,7 @@ async function pushLibrary() {
     };
     tick(); await Promise.all(Array.from({ length: 5 }, worker));
     say(t(stop ? 'pushStopped' : 'pushDone', done, fails)); q('#puStop').textContent = t('close'); q('#puStop').disabled = false; q('#puStop').onclick = () => ui.close();
-    await reload(); await loadGroups(); renderAll();
+    await reload(); await loadGroups(); await loadMembers(); renderAll();
   } catch (e) { console.error(e); say(t('err') + (e.message || e)); q('#puStop').disabled = false; q('#puStop').textContent = t('close'); q('#puStop').onclick = () => ui.close(); }
 }
 const _crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -1720,7 +1845,7 @@ $('#btnSimImg').onclick =() => libRoot && similarByImage();
 $('#btnImport').onclick =() => guard(startImport);
 $('#btnReload').onclick = e => libRoot && guard(async () => { await reload(e.shiftKey); checkPsdInbox().catch(() => {}); });
 document.querySelectorAll('#langSeg button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
-$('#btnUser').onclick = () => { const n = prompt(t('askName2'), user); if (n) { user = n.trim(); localStorage.setItem('al_user', user); $('#btnUser').textContent = '👤 ' + user; } };
+$('#btnUser').onclick = () => guard(userDialog);
 async function chooseLib() { try { const d = DEMO ? await opfs('demo_library') : await showDirectoryPicker({ id: 'al_library', mode: 'readwrite' }); if (!DEMO) await idbSet('library', d); await openLibrary(d); } catch (e) { if (e.name !== 'AbortError') toast(t('err') + e.message, 5000); } }
 $('#btnLib').onclick = chooseLib; $('#btnPick').onclick = chooseLib;
 $('#whoSel').onchange = e => { whoF = e.target.value; renderLimit = 600; renderGrid(); };

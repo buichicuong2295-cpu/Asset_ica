@@ -83,3 +83,7 @@ Chạy đúng máy chủ (`server\server.js`, Node.js) và đúng `app\index.htm
 - **Phím tắt xem nhanh**: Space phóng to ảnh đang chọn (← → chuyển ảnh, Space/Esc đóng); chọn 2–4 ảnh rồi Space hoặc nút "So sánh" để xem cạnh nhau; `?` hoặc nút ? mở bảng hướng dẫn.
 - **Kéo ảnh ra ngoài**: giữ Alt + kéo ảnh (ô lưới hoặc ảnh xem trước bên phải) thả vào Photoshop / Godot / thư mục (Chrome, Edge).
 - **Tìm kiếm**: gợi ý khi gõ (tag, từ khóa, nhóm), nhớ 8 tìm kiếm gần đây, lọc "do tôi thêm" / "mới 7 ngày".
+- **Họa sĩ (ai vẽ asset nào)**: mỗi asset ghi họa sĩ vẽ; cột trái có mục 🎨 Họa sĩ (bấm tên để lọc, ✎ để đổi tên/màu/gộp/xóa). Ai cũng tự thêm họa sĩ được (lưu ở `members.json` trên kho). Bấm 👤 để chọn "bạn là ai". Ảnh cũ lấy tên người thêm; ảnh chưa rõ nằm ở "Chưa rõ". Đặt họa sĩ cho 1 hoặc nhiều ảnh ở cột phải, hoặc chọn người vẽ ngay khi thêm ảnh.
+- **Màn hình lỗi kho chung**: nếu link không vào được kho (hết phiên đăng nhập / máy chủ khởi động lại) tool báo rõ và có nút "Tải lại" thay vì hiện màn chọn thư mục.
+- **Deploy lên link** (asset-ica.zingplay.dev): trong `dist\deploy` chạy `zdeploy.cmd app deploy -a Vw16x57GRF6lh53nrLjqj --local --dockerfile Dockerfile --build-type dockerfile -y` (đã `zdeploy login`). Sau deploy kiểm tra quyền truy cập vẫn là `zps` và ổ `/data` còn gắn.
+- **Ghi chú**: kho GitHub chỉ chứa code (`library`, `test_data` không đưa lên vì nặng và là ảnh nội bộ).
